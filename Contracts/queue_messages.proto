@@ -1,0 +1,36 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "Messages";
+
+package Messages;
+
+message DownloadTask {
+	int32 task_id = 1;
+	string source = 2;
+	int32 attempt = 3;
+}
+
+message DocumentDownloadComplete {
+	int32 task_id = 1;
+	string source = 2;
+	optional bytes content = 3;
+}
+
+message DocumentFound {
+	string document_source = 1;
+	repeated int32 found_items_positions = 2;
+}
+
+message IndexTask {
+	int32 task_id = 1;
+	string source = 2;
+	bytes content = 3;
+}
+
+message DocumentIndexed {
+	int32 task_id = 1;
+}
+
+message TaskGroupCompleted {
+	int32 task_group_id = 1;
+}

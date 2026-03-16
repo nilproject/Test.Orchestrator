@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Contracts/Contracts.csproj" />
+  <Project Path="DownloadWorker/DownloadWorker.csproj" />
+  <Project Path="Gateway/Gateway.csproj" />
+  <Project Path="MessageQueue/MessageQueue.csproj" />
+  <Project Path="SearchEngine/SearchEngine.csproj" />
+  <Project Path="TextSearchOrchestrator/TextSearchOrchestrator.csproj" />
+</Solution>

@@ -1,0 +1,27 @@
+[
+  {
+    "Name": "Новый профиль",
+    "Projects": [
+      {
+        "Path": "MessageQueue\\MessageQueue.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "DownloadWorker\\DownloadWorker.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "TextSearchOrchestrator\\TextSearchOrchestrator.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SearchEngine\\SearchEngine.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Gateway\\Gateway.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

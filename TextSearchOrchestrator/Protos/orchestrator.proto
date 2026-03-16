@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option csharp_namespace = "Orchestrator";
+
+package greet;
+
+service Orchestrator {
+  rpc IndexSources (IndexSourcesRequest) returns (IndexSourcesResponse);
+}
+
+message IndexSourcesRequest {
+  repeated string sources = 1;
+  bool reindex = 2;
+}
+
+message IndexSourcesResponse {
+}

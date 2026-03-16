@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+option csharp_namespace = "MessageQueue";
+
+package MessageQueue;
+
+service Queue {
+  rpc Enqueue (EnqueueRequest) returns (EnqueueResponse);
+  rpc Listen (ListenRequest) returns (stream ListenData);
+  rpc CreateEphemeralQueue (CreateEphemeralQueueRequest) returns (CreateEphemeralQueueResponse);
+}
+
+message EnqueueRequest {
+    string queue_name = 1;
+    bytes data = 2;
+}
+
+message EnqueueResponse {
+	optional string error_message = 1;
+}
+
+message ListenRequest {
+  string queue_name = 1;
+}
+
+message ListenData {
+	bytes data = 1;
+}
+
+message CreateEphemeralQueueRequest {
+	string queue_name = 1;
+}
+
+message CreateEphemeralQueueResponse {
+	optional string error_message = 1;
+}

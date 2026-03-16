@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="queue_messages.proto" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.34.0" />
+    <PackageReference Include="Grpc.Core" Version="2.46.6" />
+    <PackageReference Include="Grpc.Tools" Version="2.78.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="..\MessageQueue\Protos\queue.proto" GrpcServices="Client">
+      <Link>queue.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\SearchEngine\Protos\search_engine.proto">
+      <Link>search_engine.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\TextSearchOrchestrator\Protos\orchestrator.proto">
+      <Link>orchestrator.proto</Link>
+    </Protobuf>
+    <Protobuf Include="queue_messages.proto" GrpcServices="None" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option csharp_namespace = "SearchEngine";
+
+package SearchEngine;
+
+service SearchEngine {
+	rpc Search (SearchRequest) returns (stream SearchResponse);
+	rpc IndexDocument (IndexDocumentRequest) returns (IndexDocumentResponse);
+}
+
+message SearchRequest {
+  string query = 1;
+}
+
+message SearchResponse {
+  string document_source = 1;
+  int32 found_position = 2;
+}
+
+message IndexDocumentRequest {
+  string document_source = 1;
+  string document_content = 2;
+}
+
+message IndexDocumentResponse{}
